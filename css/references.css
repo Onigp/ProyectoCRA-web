@@ -1,0 +1,8 @@
+.references-page { min-height: 75vh; color: #edf2eb; background: var(--deep); }
+.references-page .section-heading p { color: #b8c5c1; }
+.references-list { display: block; margin: 0; padding: 0; list-style: none; }
+.references-list li { margin: 0 0 16px; padding-left: 1.27cm; color: #c4cfca; font-size: 16px; line-height: 2; text-indent: -1.27cm; }
+.references-list p { margin: 0; }
+.references-list a { color: var(--cyan); overflow-wrap: anywhere; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.references-list a:hover { color: #a7f3f4; }
+.references-note { margin: 22px 0 0; color: #9eadaa; font-size: 12px; }

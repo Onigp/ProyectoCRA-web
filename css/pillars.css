@@ -1,0 +1,25 @@
+.pillars-page { background: #eaf0eb; }
+.pillar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pillar-card { display: flex; flex-direction: column; min-height: 350px; padding: 28px 30px 24px; background: #fbfcf8; border: 1px solid #d6dfd8; transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+.pillar-card:hover, .pillar-card:focus-within { transform: translateY(-4px); border-color: #77bec0; box-shadow: 0 14px 36px rgba(27,54,51,.08); }
+.pillar-image { height: 150px; margin: -28px -30px 24px; overflow: hidden; background: #dfe7e2; }
+.pillar-image img { width: 100%; height: 100%; object-fit: cover; }
+.pillar-topline { display: flex; align-items: center; justify-content: space-between; }
+.pillar-number { color: var(--cyan-dark); font-family: var(--ui); font-size: 11px; }
+.pillar-icon { width: 42px; height: 42px; display: grid; place-items: center; color: var(--cyan-dark); background: #e2f2ef; }
+.pillar-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+.pillar-card h2 { margin: 24px 0 9px; font-family: var(--display); font-size: 25px; font-weight: 700; line-height: 1.2; }
+.pillar-card > p { max-width: 470px; margin: 0; color: var(--muted); font-size: 14px; }
+.pillar-citation { color: var(--cyan-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.pillar-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+.pillar-card.is-open .pillar-detail { grid-template-rows: 1fr; }
+.pillar-detail-inner { overflow: hidden; }
+.pillar-detail p { margin: 16px 0 0; padding-top: 14px; color: #405253; border-top: 1px solid var(--line); font-size: 13px; }
+.pillar-detail strong { color: var(--ink); }
+.pillar-toggle { display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; margin-top: auto; padding: 20px 0 0; color: var(--cyan-dark); background: transparent; border: 0; cursor: pointer; font-size: 12px; font-weight: 700; }
+.pillar-toggle svg { width: 15px; height: 15px; transition: transform .2s ease; }
+.pillar-card.is-open .pillar-toggle svg { transform: rotate(45deg); }
+.pillar-note { margin-top: 26px; padding: 22px 0; border-top: 1px solid #cbd6cf; }
+.pillar-note span { color: var(--cyan-dark); font-family: var(--ui); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.pillar-note p { max-width: 850px; margin: 9px 0 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 700px) { .pillar-grid { grid-template-columns: 1fr; } .pillar-card { min-height: 320px; padding: 24px; } .pillar-image { height: 180px; margin: -24px -24px 22px; } }
