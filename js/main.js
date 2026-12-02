@@ -1,10 +1,13 @@
 const menuButton = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
+const menuLabels = document.documentElement.lang === 'en'
+  ? { open: 'Open menu', close: 'Close menu' }
+  : { open: 'Abrir menú', close: 'Cerrar menú' };
 
 function closeMenu() {
   if (!menuButton || !navLinks) return;
   menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Abrir menú');
+  menuButton.setAttribute('aria-label', menuLabels.open);
   navLinks.classList.remove('is-open');
   document.body.classList.remove('menu-open');
 }
@@ -13,7 +16,7 @@ if (menuButton && navLinks) {
   menuButton.addEventListener('click', () => {
     const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
     menuButton.setAttribute('aria-expanded', String(!isOpen));
-    menuButton.setAttribute('aria-label', isOpen ? 'Abrir menú' : 'Cerrar menú');
+    menuButton.setAttribute('aria-label', isOpen ? menuLabels.open : menuLabels.close);
     navLinks.classList.toggle('is-open', !isOpen);
     document.body.classList.toggle('menu-open', !isOpen);
   });

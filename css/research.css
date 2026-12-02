@@ -2,6 +2,17 @@
 .research-visual { height: 330px; margin: 0 0 38px 190px; overflow: hidden; background: #dfe7e2; }
 .research-visual img { width: 100%; height: 100%; object-fit: cover; }
 .problem-copy { max-width: 790px; margin: 0 0 45px 190px; color: #354547; font-size: 17px; line-height: 1.75; }
+.research-gallery { margin: 0 0 46px 190px; }
+.research-gallery > header { max-width: 760px; margin-bottom: 20px; }
+.research-gallery .micro-label { color: var(--cyan-dark); font-family: var(--ui); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.research-gallery h2 { margin: 8px 0 6px; font-family: var(--display); font-size: clamp(22px, 3vw, 30px); line-height: 1.2; }
+.research-gallery > header p { margin: 0; color: var(--muted); font-size: 14px; }
+.research-gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.research-pillar-card { min-width: 0; margin: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 7px 20px rgba(16,26,28,.045); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.research-pillar-card:hover { transform: translateY(-3px); border-color: #b6d2d0; box-shadow: 0 10px 24px rgba(23,35,38,.08); }
+.research-pillar-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s ease; }
+.research-pillar-card:hover img { transform: scale(1.035); }
+.research-pillar-card figcaption { padding: 12px 13px; border-top: 2px solid #e4f2f1; font-family: var(--display); font-size: 13px; font-weight: 700; line-height: 1.35; }
 .problem-context { max-width: 790px; margin: -20px 0 42px 190px; padding: 22px 26px; background: #fff; border-left: 2px solid var(--cyan-dark); }
 .problem-context h2 { margin: 0 0 10px; font-family: var(--display); font-size: 18px; }
 .problem-context p { margin: 0; color: var(--muted); font-size: 14px; }
@@ -17,7 +28,8 @@
 .objective-list li::before { position: absolute; left: 0; color: var(--cyan-dark); content: "0" counter(goals); font-family: var(--ui); font-size: 11px; }
 .justification { margin: 48px 0 0 190px; padding-top: 26px; border-top: 1px solid var(--line); }
 .theory-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid #3a494a; border-left: 1px solid #3a494a; }
-.theory-item { min-height: 250px; padding: 30px; border-right: 1px solid #3a494a; border-bottom: 1px solid #3a494a; }
+.theory-item { min-height: 250px; padding: 30px; border-right: 1px solid #3a494a; border-bottom: 1px solid #3a494a; transition: background .2s ease; }
+.theory-item:hover { background: rgba(255,255,255,.025); }
 .micro-label { color: var(--cyan); font-family: var(--ui); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .theory-item h2 { margin: 28px 0 12px; font-family: var(--display); font-size: 22px; font-weight: 600; }
 .theory-item p { max-width: 470px; margin: 0; color: #b8c5c1; }
@@ -43,12 +55,15 @@
 .recommendations { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: recs; }
 .recommendations li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; color: #455556; font-size: 14px; counter-increment: recs; }
 .recommendations li::before { color: var(--cyan-dark); content: "0" counter(recs); font-family: var(--ui); font-size: 11px; }
-@media (max-width: 900px) { .problem-copy, .question-block, .objectives, .justification { margin-left: 150px; } }
+@media (max-width: 900px) { .problem-copy, .research-gallery, .question-block, .objectives, .justification { margin-left: 150px; } }
 @media (max-width: 900px) { .problem-context { margin-left: 150px; } }
 @media (max-width: 700px) {
   .research-visual { height: 220px; margin: 0 0 28px; }
-  .problem-copy, .problem-context, .question-block, .objectives, .justification { margin-left: 0; }
+  .problem-copy, .research-gallery, .problem-context, .question-block, .objectives, .justification { margin-left: 0; }
   .problem-copy { margin-bottom: 28px; font-size: 16px; }
+  .research-gallery { margin-bottom: 34px; }
+  .research-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .research-pillar-card figcaption { padding: 10px; font-size: 12px; }
   .problem-context { margin-top: -6px; padding: 20px; }
   .question-block { padding: 23px 22px; }
   .objectives { grid-template-columns: 1fr; gap: 30px; margin-top: 38px; }
